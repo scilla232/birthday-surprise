@@ -3,15 +3,17 @@
 <head>
 <title>Birthday Celebration</title>
 
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <style>
 
 body{
 margin:0;
-font-family:Arial;
+font-family:Arial, sans-serif;
 text-align:center;
 background:linear-gradient(160deg,#2a0050,#4b0082,#1e3cff,#00aaff);
 color:white;
-overflow:hidden;
+overflow-x:hidden;
 }
 
 /* GIFT BOX */
@@ -34,7 +36,7 @@ transform:translate(-50%,-50%) scale(1.2);
 /* MESSAGE */
 
 #message{
-font-size:55px;
+font-size:50px;
 margin-top:30px;
 display:none;
 color:#ffffff;
@@ -47,8 +49,13 @@ text-shadow:
 /* CAKE */
 
 #cake{
-margin-top:6px;
+margin-top:10px;
 display:none;
+}
+
+#cake img{
+width:200px;
+max-width:60%;
 }
 
 /* PHOTO RIBBON */
@@ -56,22 +63,22 @@ display:none;
 .photo-ribbon{
 width:100%;
 overflow:hidden;
-margin-top:10px;
-margin-bottom:5px;
+margin-top:20px;
 display:none;
 }
 
 .photo-track{
 display:flex;
-gap:30px;
+gap:25px;
 width:max-content;
-animation:scrollPhotos 40s linear infinite;
+animation:scrollPhotos 45s linear infinite;
 align-items:center;
 }
 
 .photo-track img{
-width:300px;
-height:420px;
+width:280px;
+max-width:40vw;
+height:auto;
 border-radius:12px;
 object-fit:cover;
 box-shadow:0 10px 25px rgba(0,0,0,0.8);
@@ -79,7 +86,7 @@ transition:transform 0.3s;
 }
 
 .photo-track img:hover{
-transform:scale(1.08);
+transform:scale(1.05);
 }
 
 @keyframes scrollPhotos{
@@ -116,6 +123,29 @@ animation:explode 1s ease-out forwards;
 100%{transform:scale(20);opacity:0}
 }
 
+/* MOBILE OPTIMIZATION */
+
+@media (max-width:768px){
+
+#message{
+font-size:32px;
+margin-top:20px;
+}
+
+#giftBox{
+font-size:70px;
+}
+
+.photo-track{
+gap:15px;
+}
+
+.photo-track img{
+width:60vw;
+}
+
+}
+
 </style>
 </head>
 
@@ -126,10 +156,11 @@ animation:explode 1s ease-out forwards;
 <h1 id="message">🎉 Happy Birthday Pree! 🎉</h1>
 
 <div id="cake">
-<img src="cake.png" width="220">
+<img src="cake.png">
 </div>
 
 <div class="photo-ribbon">
+
 <div class="photo-track">
 
 <img src="photo1.jpeg">
@@ -144,7 +175,7 @@ animation:explode 1s ease-out forwards;
 <img src="photo11.jpeg">
 <img src="photo12.jpeg">
 
-<!-- duplicate for smooth loop -->
+<!-- duplicate for infinite loop -->
 
 <img src="photo1.jpeg">
 <img src="photo2.jpeg">
