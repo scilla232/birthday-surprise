@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Birthday Celebration</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+text-align:center;
+background:linear-gradient(160deg,#2a0050,#4b0082,#1e3cff,#00aaff);
+color:white;
+overflow:hidden;
+}
+
+/* GIFT BOX */
+
+#giftBox{
+font-size:90px;
+cursor:pointer;
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+transition:0.3s;
+z-index:5;
+}
+
+#giftBox:hover{
+transform:translate(-50%,-50%) scale(1.2);
+}
+
+/* MESSAGE */
+
+#message{
+font-size:55px;
+margin-top:30px;
+display:none;
+color:#ffffff;
+text-shadow:
+0 0 10px #9d7bff,
+0 0 20px #6aa8ff,
+0 0 40px #3f8cff;
+}
+
+/* CAKE */
+
+#cake{
+margin-top:6px;
+display:none;
+}
+
+/* PHOTO RIBBON */
+
+.photo-ribbon{
+width:100%;
+overflow:hidden;
+margin-top:10px;
+margin-bottom:5px;
+display:none;
+}
+
+.photo-track{
+display:flex;
+gap:30px;
+width:max-content;
+animation:scrollPhotos 40s linear infinite;
+align-items:center;
+}
+
+.photo-track img{
+width:300px;
+height:420px;
+border-radius:12px;
+object-fit:cover;
+box-shadow:0 10px 25px rgba(0,0,0,0.8);
+transition:transform 0.3s;
+}
+
+.photo-track img:hover{
+transform:scale(1.08);
+}
+
+@keyframes scrollPhotos{
+0%{transform:translateX(0)}
+100%{transform:translateX(-50%)}
+}
+
+/* CONFETTI */
+
+.confetti{
+position:absolute;
+width:10px;
+height:10px;
+animation:fall 5s linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-100px)}
+100%{transform:translateY(110vh)}
+}
+
+/* FIREWORKS */
+
+.firework{
+position:absolute;
+width:6px;
+height:6px;
+border-radius:50%;
+animation:explode 1s ease-out forwards;
+}
+
+@keyframes explode{
+0%{transform:scale(1)}
+100%{transform:scale(20);opacity:0}
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="giftBox" onclick="openGift()">🎁</div>
+
+<h1 id="message">🎉 Happy Birthday Pree! 🎉</h1>
+
+<div id="cake">
+<img src="cake.png" width="220">
+</div>
+
+<div class="photo-ribbon">
+<div class="photo-track">
+
+<img src="photo1.jpeg">
+<img src="photo2.jpeg">
+<img src="photo3.jpeg">
+<img src="photo4.jpeg">
+<img src="photo5.jpeg">
+<img src="photo6.jpeg">
+<img src="photo7.jpeg">
+<img src="photo9.jpeg">
+<img src="photo10.jpeg">
+<img src="photo11.jpeg">
+<img src="photo12.jpeg">
+
+<!-- duplicate for smooth loop -->
+
+<img src="photo1.jpeg">
+<img src="photo2.jpeg">
+<img src="photo3.jpeg">
+<img src="photo4.jpeg">
+<img src="photo5.jpeg">
+<img src="photo6.jpeg">
+<img src="photo7.jpeg">
+<img src="photo9.jpeg">
+<img src="photo10.jpeg">
+<img src="photo11.jpeg">
+<img src="photo12.jpeg">
+
+</div>
+</div>
+
+<audio id="song" src="birthday.mp3"></audio>
+
+<script>
+
+function openGift(){
+
+document.getElementById("giftBox").style.display="none"
+
+document.getElementById("message").style.display="block"
+
+document.querySelector(".photo-ribbon").style.display="block"
+
+document.getElementById("cake").style.display="block"
+
+const song=document.getElementById("song")
+
+song.currentTime=0
+song.play().catch(()=>{})
+
+createConfetti()
+
+setInterval(createFirework,800)
+
+}
+
+/* CONFETTI */
+
+function createConfetti(){
+
+for(let i=0;i<60;i++){
+
+let confetti=document.createElement("div")
+
+confetti.className="confetti"
+
+confetti.style.left=Math.random()*100+"vw"
+
+confetti.style.backgroundColor=`hsl(${Math.random()*360},100%,50%)`
+
+confetti.style.animationDuration=(3+Math.random()*4)+"s"
+
+document.body.appendChild(confetti)
+
+}
+
+}
+
+/* FIREWORKS */
+
+function createFirework(){
+
+let firework=document.createElement("div")
+
+firework.className="firework"
+
+firework.style.left=Math.random()*100+"vw"
+
+firework.style.top=Math.random()*60+"vh"
+
+firework.style.backgroundColor=`hsl(${Math.random()*360},100%,60%)`
+
+document.body.appendChild(firework)
+
+setTimeout(()=>{
+firework.remove()
+},1000)
+
+}
+
+</script>
+
+</body>
+</html>
